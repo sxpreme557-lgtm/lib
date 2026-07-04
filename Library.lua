@@ -2058,20 +2058,39 @@ local Library do
                     ApplyStrokeMode = Enum.ApplyStrokeMode.Border
                 }):AddToTheme({Color = "Border"})
                 
-                Items["SubExpires"] = Instances:Create("TextLabel", {
+                Items["ProfileHead"] = Instances:Create("ImageLabel", {
+                    Parent = Items["Bottom_"].Instance,
+                    Name = "\0",
+                    AnchorPoint = Vector2New(0, 0.5),
+                    Position = UDim2New(0, 8, 0.5, 0),
+                    Size = UDim2New(0, 30, 0, 30),
+                    BackgroundTransparency = 1,
+                    BorderSizePixel = 0,
+                    BorderColor3 = FromRGB(0, 0, 0),
+                    Image = "rbxthumb://type=AvatarHeadShot&id="..LocalPlayer.UserId.."&w=60&h=60",
+                    BackgroundColor3 = FromRGB(255, 255, 255)
+                })
+
+                Instances:Create("UICorner", {
+                    Parent = Items["ProfileHead"].Instance,
+                    Name = "\0",
+                    CornerRadius = UDimNew(1, 0)
+                })
+
+                Items["ProfileName"] = Instances:Create("TextLabel", {
                     Parent = Items["Bottom_"].Instance,
                     Name = "\0",
                     FontFace = Library.Font,
                     TextColor3 = FromRGB(255, 255, 255),
-                    TextTransparency = 0.5,
-                    Text = "Sub expires in "..Window.ExpiresIn,
+                    Text = LocalPlayer.DisplayName,
                     Size = UDim2New(0, 0, 0, 15),
                     BorderSizePixel = 0,
                     BackgroundTransparency = 1,
-                    Position = UDim2New(0, 10, 0, 8),
+                    Position = UDim2New(0, 46, 0, 7),
                     BorderColor3 = FromRGB(0, 0, 0),
                     AutomaticSize = Enum.AutomaticSize.X,
-                    TextSize = 12,
+                    TextXAlignment = Enum.TextXAlignment.Left,
+                    TextSize = 13,
                     BackgroundColor3 = FromRGB(255, 255, 255)
                 })
                 
@@ -2081,28 +2100,17 @@ local Library do
                     FontFace = Library.Font,
                     TextColor3 = FromRGB(255, 255, 255),
                     BorderColor3 = FromRGB(0, 0, 0),
-                    Text = "Session duration: ",
+                    TextTransparency = 0.5,
+                    Text = "@"..LocalPlayer.Name,
                     Size = UDim2New(0, 0, 0, 15),
                     BackgroundTransparency = 1,
-                    Position = UDim2New(0, 10, 0, 23),
+                    Position = UDim2New(0, 46, 0, 23),
+                    TextXAlignment = Enum.TextXAlignment.Left,
                     BorderSizePixel = 0,
                     AutomaticSize = Enum.AutomaticSize.X,
                     TextSize = 12,
                     BackgroundColor3 = FromRGB(255, 255, 255)
                 })                
-
-                Library:Thread(function()
-                    while task.wait(1) do
-                        local SecondsPassed = MathFloor(tick() - StartTime)
-                        local MinutesPassed = MathFloor(SecondsPassed / 60)
-
-                        if MinutesPassed > 0 then
-                            SecondsPassed = SecondsPassed - MinutesPassed * 60
-                        end
-
-                        Items["SessionDuration"].Instance.Text = "Session duration: "..MinutesPassed..":"..SecondsPassed
-                    end
-                end)
 
                 Window.Items = Items
             end
@@ -2461,12 +2469,23 @@ local Library do
                         Active = true,
                         BorderColor3 = FromRGB(0, 0, 0),
                         ScrollBarThickness = 0,
+                        AutomaticCanvasSize = Enum.AutomaticSize.Y,
+                        CanvasSize = UDim2New(0, 0, 0, 0),
                         BackgroundTransparency = 1,
                         Size = UDim2New(1, 0, 1, 0),
                         BorderSizePixel = 0,
                         BackgroundColor3 = FromRGB(255, 255, 255)
                     })
-                    
+
+                    -- Stack sections vertically within the column (the library
+                    -- shipped without this, so multiple sections overlapped).
+                    Instances:Create("UIListLayout", {
+                        Parent = NewColumn.Instance,
+                        Name = "\0",
+                        Padding = UDimNew(0, 8),
+                        SortOrder = Enum.SortOrder.LayoutOrder
+                    })
+
                     if Index == 1 then
                         Instances:Create("UIPadding", {
                             Parent = NewColumn.Instance,
@@ -3950,5 +3969,4 @@ local Library do
     end
 end
 
-return Library
 return Library
